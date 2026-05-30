@@ -1,0 +1,85 @@
+# 🚀 Kịch Bản Demo Đồ Án: BookLife - Nền Tảng Đọc Sách Trực Tuyến
+
+Kịch bản này được thiết kế để giúp bạn dẫn dắt buổi thuyết trình một cách mượt mà, logic, đi từ trải nghiệm người dùng cơ bản đến các chức năng quản trị nâng cao, đồng thời khéo léo "khoe" được những kỹ thuật khó mà bạn đã xử lý trong code.
+
+---
+
+## 📍 Phần 1: Khởi động & Giới thiệu Kiến trúc (2 phút)
+
+**🎤 Lời dẫn:** *"Xin chào thầy cô và các bạn. Sau đây em xin phép được demo dự án BookLife - một nền tảng web đọc truyện trực tuyến. Dự án được xây dựng với mô hình Client-Server. Frontend sử dụng thuần HTML, CSS, JavaScript (Vanilla JS). Backend sử dụng RESTful API giả lập thông qua thư viện `json-server` (phiên bản ổn định 0.17.4) và lưu trữ dữ liệu tại file `db.json`."*
+
+**💻 Thao tác:**
+1. Mở Terminal (hoặc VS Code), gõ lệnh khởi động backend trước mặt mọi người:
+   `npx json-server@0.17.4 --watch db.json --port 3000`
+2. Bật **Live Server** cho file `index.html`.
+3. Mở file `db.json` lướt nhanh để thầy cô thấy cấu trúc dữ liệu JSON (chứa users, stories, chapters...).
+
+---
+
+## 📍 Phần 2: Trải nghiệm Người Dùng Ẩn Danh (Guest) (3 phút)
+
+**🎤 Lời dẫn:** *"Đầu tiên là góc nhìn của một người dùng chưa đăng nhập. Họ có thể xem thông tin, tìm kiếm truyện nhưng sẽ bị giới hạn các tính năng tương tác."*
+
+**💻 Thao tác:**
+1. **Trang chủ (`index.html`):** 
+   - Cuộn lên xuống khoe giao diện, bố cục lưới (Grid CSS) responsive.
+   - Bấm thử các nút phân loại trên thanh **Danh mục** (Tiên hiệp, Ngôn tình...) -> Sách thay đổi mượt mà.
+   - Nhập vào thanh **Tìm kiếm** (ví dụ nhập chữ "Vương" hoặc một từ khóa có dấu) -> Nhấn Enter để lọc ra sách.
+2. **Trang Giới thiệu (`gioithieu.html`):**
+   - Click vào "Câu chuyện" ở Footer. Khoe phần giới thiệu thành viên (Nguyễn Đức Duy) và click thử vào link Facebook/Instagram để thấy nó mở sang Tab mới (`target="_blank"`).
+3. **Giới hạn tính năng:**
+   - Trở lại Trang chủ, bấm vào một cuốn sách bất kỳ để vào **Trang Thông tin sách (`thongtinsach.html`)**.
+   - Bấm vào nút **Lưu vào kho (Trái tim/Bookmark)** -> Hiện Alert yêu cầu đăng nhập.
+
+---
+
+## 📍 Phần 3: Xác thực & Tính năng Người Dùng (User) (4 phút)
+
+**🎤 Lời dẫn:** *"Để tương tác sâu hơn, em sẽ tiến hành tạo một tài khoản mới."*
+
+**💻 Thao tác:**
+1. **Đăng ký (`dangky.html`):**
+   - Cố tình nhập mật khẩu chỉ có **3 ký tự** và bấm Đăng ký -> *Khoe tính năng Validate mật khẩu (Bắt buộc >= 6 ký tự).*
+   - Điền đúng và Đăng ký thành công.
+2. **Đăng nhập (`dangnhap.html`):**
+   - Đăng nhập bằng tài khoản vừa tạo. Alert hiện ra chào mừng.
+3. **Các tính năng tương tác (`thongtinsach.html` & `docsach.html`):**
+   - Vào lại một cuốn sách. Kéo xuống phần **Bình luận**, gõ nội dung và bấm Gửi -> Comment hiện ra ngay lập tức với thời gian thực.
+   - Bấm nút **Lưu vào kho** -> Icon thay đổi.
+   - Bấm **Đọc sách** -> Giao diện đọc hiện ra. Bấm Chuyển chương (Next/Prev), mở thanh **Mục lục** bên phải.
+   - *💡 Điểm nhấn Code:* Giải thích rằng mỗi khi người dùng đọc sách, file `docsach.js` sẽ gọi API `PATCH` để đẩy cuốn sách này lên đầu danh sách Lịch sử đọc (`history` array) của user trong cơ sở dữ liệu. Em đã tối ưu hóa để nếu sách đã ở vị trí số 1 rồi thì sẽ KHÔNG gọi API nữa để chống lặp (infinite loop).
+4. **Lịch sử & Lưu trữ (`lichsu.html` & `luutru.html`):**
+   - Bấm sang thanh Menu bên trái, mở Kho lưu trữ và Lịch sử đọc để chứng minh sách đã được lưu vào DB.
+5. **Cài đặt cá nhân (`caidat.html`):**
+   - Copy một đường link trang web bất kỳ (có đuôi `.html`) dán vào ô **Link Avatar** và bấm lưu -> *Khoe tính năng: Hệ thống dùng class `new Image()` trong JS để tải thử ngầm, nếu không phải ảnh hợp lệ sẽ chặn và báo lỗi.*
+   - Copy link ảnh đúng và lưu thành công. Đổi luôn mật khẩu mới.
+
+---
+
+## 📍 Phần 4: Quyền Lực Quản Trị Viên (Admin) (5 phút)
+
+**🎤 Lời dẫn:** *"Cuối cùng là phần quan trọng nhất: Quản trị hệ thống. Em sẽ đăng xuất và đăng nhập bằng tài khoản Admin."*
+
+**💻 Thao tác:**
+1. **Đăng nhập Admin:** Đăng nhập tài khoản Admin -> Trình duyệt tự điều hướng sang `admin.html`. Menu bên trái xuất hiện nút **Trang Quản trị** màu đỏ (ẩn đối với User thường).
+2. **Quản lý Tài khoản (User Management):**
+   - Chuyển sang Tab "Quản lý Tài khoản".
+   - Bấm sửa mật khẩu cho một User -> Bấm lưu (có validate >= 6 ký tự).
+   - *💡 Điểm nhấn Code:* Cố tình bấm xóa chính tài khoản Admin đang đăng nhập (Quản Trị Viên) -> *Khoe tính năng chặn tự sát: "Bạn không thể tự xóa tài khoản của chính mình!"* để bảo vệ hệ thống.
+3. **Quản lý Sách và Chương (Book & Chapter Management):**
+   - Mở Tab "Quản lý Sách". Bấm nút **Quản lý chương** của một truyện bất kỳ. 
+   - Thêm một chương mới và bấm lưu.
+   - *💡 Điểm nhấn Code:* Giải thích về khó khăn kỹ thuật lớn nhất: `json-server` tự động ép kiểu dữ liệu `storyId` từ chuỗi thành số trên URL (`?storyId=1`), gây ra lỗi không khớp dữ liệu. Em đã xử lý bằng cách fetch toàn bộ chương và dùng hàm `filter()` của JavaScript với điều kiện `String(c.storyId) === String(storyId)` để lọc chính xác 100% trên Client-side.
+4. **Ràng buộc Truyện Hoàn Thành:**
+   - Tìm một truyện có trạng thái **"Hoàn thành"**.
+   - Bấm vào nút **Quản lý chương**, sau đó cố tình bấm nút **Mới (+)** để thêm chương.
+   - *Khoe tính năng:* Hệ thống hiện Alert: *"Truyện đã hoàn thành, không thể thêm chương mới!"* và khóa form.
+
+---
+
+## 📍 Phần 5: Tổng kết & QA (1 phút)
+
+**🎤 Lời dẫn:** *"Thông qua dự án này, em đã làm quen và nắm vững cách thao tác với DOM, xây dựng giao diện responsive bằng CSS, sử dụng Fetch API để gọi các method GET, POST, PATCH, DELETE đồng bộ với cơ sở dữ liệu RESTful. Em xin kết thúc phần demo, mời thầy/cô đặt câu hỏi ạ."*
+
+> [!TIP]
+> **Mẹo khi thuyết trình:** Hãy chia đôi màn hình (Split screen). Một bên mở Trình duyệt web, một bên mở VS Code. Khi bạn nhắc đến tính năng nào (ví dụ: Chặn xóa tài khoản chính mình, Check link avatar), hãy mở ngay file `.js` tương ứng (`admin.js` hoặc `caidat.js`) và khoanh vùng đoạn code `if-else` để thầy cô thấy rõ bạn thực sự làm và hiểu sâu về luồng chạy của ứng dụng.
